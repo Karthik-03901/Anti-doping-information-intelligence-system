@@ -1,0 +1,1 @@
+src/App.tsx(36,8): error TS2739: Type '{ activeTab: string; setActiveTab: Dispatch<SetStateAction<string>>; }' is missing the following properties from type 'NavbarProps': language, setLanguage
