@@ -1,35 +1,213 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
 
 :root {
-  /* Natural Color Theme (Grounded, organic, professional - no artificial AI vibe) */
-  --bg-base: #060907;
-  --bg-gradient-start: #060907;
-  --bg-gradient-end: #0f1812;
-  
-  --color-sage: #86efac;
-  --color-sage-dark: #22c55e;
-  --color-teal: #2dd4bf;
-  --color-teal-dark: #0d9488;
-  --color-olive: #a3e635;
-  --color-amber: #fbbf24;
-  --color-rose: #f87171;
-  --color-slate-100: #f1f5f9;
+  /* ========================================== */
+  /* LAYER 1: Primitive Tokens (Raw Design Values) */
+  /* ========================================== */
+
+  /* Brand/Core Colors (Light-mode optimized Blues & Greens) */
+  --primitive-color-blue-50: #eff6ff;
+  --primitive-color-blue-100: #dbeafe;
+  --primitive-color-blue-400: #60a5fa;
+  --primitive-color-blue-600: #2563eb;
+  /* Primary Electric Blue */
+  --primitive-color-blue-700: #1d4ed8;
+  --primitive-color-blue-800: #1e40af;
+
+  --primitive-color-cyan-400: #22d3ee;
+  --primitive-color-cyan-500: #06b6d4;
+  --primitive-color-cyan-600: #0891b2;
+
+  --primitive-color-emerald-400: #34d399;
+  --primitive-color-emerald-500: #10b981;
+  --primitive-color-emerald-600: #059669;
+
+  --primitive-color-amber-400: #fbbf24;
+  --primitive-color-amber-500: #f59e0b;
+
+  --primitive-color-rose-450: #f43f5e;
+  --primitive-color-rose-500: #ef4444;
+
+  /* Neutrals (Light theme Slate scale) */
+  --primitive-neutral-50: #ffffff;
+  --primitive-neutral-100: #f8fafc;
+  --primitive-neutral-200: #f1f5f9;
+  /* Deep ice-blue/slate background support */
+  --primitive-neutral-300: #cbd5e1;
+  --primitive-neutral-400: #94a3b8;
+  --primitive-neutral-600: #475569;
+  --primitive-neutral-700: #334155;
+  --primitive-neutral-800: #1e293b;
+  --primitive-neutral-900: #0f172a;
+
+  /* Font Families */
+  --primitive-font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --primitive-font-heading: 'Outfit', system-ui, -apple-system, sans-serif;
+
+  /* Border Radii */
+  --primitive-radius-sm: 6px;
+  --primitive-radius-md: 8px;
+  --primitive-radius-lg: 12px;
+  --primitive-radius-xl: 16px;
+  --primitive-radius-full: 9999px;
+
+  /* Spacing */
+  --primitive-space-1: 4px;
+  --primitive-space-2: 8px;
+  --primitive-space-3: 12px;
+  --primitive-space-4: 16px;
+  --primitive-space-6: 24px;
+  --primitive-space-8: 32px;
+
+  /* ========================================== */
+  /* LAYER 2: Semantic Tokens (Purpose/Meaning Aliases) */
+  /* ========================================== */
+
+  /* Text Roles */
+  --text-heading: var(--primitive-neutral-900);
+  /* Dark slate for headings */
+  --text-body: var(--primitive-neutral-700);
+  /* Soft dark gray for body */
+  --text-muted: var(--primitive-neutral-450);
+
+  /* Status Colors */
+  --color-primary: var(--primitive-color-blue-600);
+  --color-primary-dark: var(--primitive-color-blue-800);
+  --color-success: var(--primitive-color-emerald-600);
+  --color-warning: var(--primitive-color-amber-500);
+  --color-danger: var(--primitive-color-rose-450);
+  --color-info: var(--primitive-color-cyan-500);
+
+  /* Background Roles */
+  --bg-app: #f4f8fc;
+  /* Main page background: light ice blue */
+  --bg-gradient-start: #f4f8fc;
+  --bg-gradient-end: #ffffff;
+
+  /* ========================================== */
+  /* LAYER 3: Component Tokens (Component-Specific Settings) */
+  /* ========================================== */
+
+  /* Glass/Card Panel Config (Light-mode translucent panels) */
+  --glass-bg: rgba(255, 255, 255, 0.75);
+  --glass-bg-hover: rgba(255, 255, 255, 0.9);
+  --glass-border: rgba(37, 99, 235, 0.08);
+  /* Blue-tinted border */
+  --glass-border-hover: rgba(37, 99, 235, 0.2);
+  --glass-shadow: rgba(148, 163, 184, 0.12) 0px 8px 32px 0px;
+
+  /* Button UI */
+  --button-radius: var(--primitive-radius-lg);
+
+  /* Input Customizations */
+  --input-bg: #ffffff;
+  --input-bg-focus: #ffffff;
+  --input-border: rgba(0, 0, 0, 0.1);
+  --input-border-focus: var(--color-primary);
+
+  /* Mapping legacy variables to token aliases to maintain compatibility */
+  --bg-base: var(--bg-app);
+  --color-sage: var(--color-primary);
+  --color-sage-dark: var(--color-primary-dark);
+  --color-teal: var(--color-info);
+  --color-teal-dark: var(--primitive-color-blue-700);
+  --color-olive: var(--color-success);
+  --color-amber: var(--color-warning);
+  --color-rose: var(--color-danger);
+
+  --color-slate-100: var(--primitive-neutral-900);
+  /* Inverted for light mode */
+  --color-slate-300: var(--primitive-neutral-700);
+  /* Inverted */
+  --color-slate-400: var(--primitive-neutral-600);
+  --color-slate-700: var(--primitive-neutral-300);
+  /* Border lines */
+  --color-slate-800: var(--primitive-neutral-200);
+  /* Panel accents */
+  --color-slate-900: var(--primitive-neutral-100);
+
+  --font-sans: var(--primitive-font-sans);
+  --font-heading: var(--primitive-font-heading);
+}
+
+/* ========================================== */
+/* DARK MODE TOKENS OVERRIDE */
+/* ========================================== */
+[data-theme='dark'] {
+  /* Neutrals Override for Theme Switching consistency */
+  --primitive-neutral-50: #0d131f;
+  /* very dark slate */
+  --primitive-neutral-100: #0f172a;
+  /* slate-900 */
+  --primitive-neutral-200: #1e293b;
+  /* slate-800 */
+  --primitive-neutral-300: #334155;
+  /* slate-700 */
+  --primitive-neutral-400: #475569;
+  /* slate-600 */
+  --primitive-neutral-600: #94a3b8;
+  /* slate-400 */
+  --primitive-neutral-700: #cbd5e1;
+  /* slate-300 */
+  --primitive-neutral-800: #f1f5f9;
+  /* slate-200 */
+  --primitive-neutral-900: #ffffff;
+  /* white */
+
+  /* Text Roles */
+  --text-heading: #ffffff;
+  --text-body: #cbd5e1;
+  /* slate-300 */
+  --text-muted: #94a3b8;
+  /* slate-400 */
+
+  /* Status Colors */
+  --color-primary: #38bdf8;
+  /* Sky Blue */
+  --color-primary-dark: #0284c7;
+  --color-success: #34d399;
+  --color-warning: #fbbf24;
+  --color-danger: #f43f5e;
+  --color-info: #22d3ee;
+
+  /* Background Roles */
+  --bg-app: #07090e;
+  --bg-gradient-start: #07090e;
+  --bg-gradient-end: #0e121a;
+
+  /* Glass/Card Panel Config (Translucent dark panels) */
+  --glass-bg: rgba(13, 18, 30, 0.45);
+  --glass-bg-hover: rgba(21, 30, 48, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.05);
+  --glass-border-hover: rgba(56, 189, 248, 0.18);
+  --glass-shadow: rgba(0, 0, 0, 0.4) 0px 8px 32px 0px;
+
+  /* Input Customizations */
+  --input-bg: rgba(7, 10, 15, 0.65);
+  --input-bg-focus: rgba(7, 10, 15, 0.85);
+  --input-border: rgba(255, 255, 255, 0.08);
+
+  /* Legacy Mapping for full compatibility */
+  --color-sage: var(--color-primary);
+  --color-sage-dark: var(--color-primary-dark);
+  --color-teal: var(--color-info);
+  --color-teal-dark: #0891b2;
+  --color-olive: var(--color-success);
+  --color-amber: var(--color-warning);
+  --color-rose: var(--color-danger);
+
+  --color-slate-100: #ffffff;
   --color-slate-300: #cbd5e1;
   --color-slate-400: #94a3b8;
   --color-slate-700: #334155;
   --color-slate-800: #1e293b;
   --color-slate-900: #0f172a;
+}
 
-  /* Glassmorphism Configuration */
-  --glass-bg: rgba(18, 30, 24, 0.45);
-  --glass-bg-hover: rgba(22, 38, 30, 0.55);
-  --glass-border: rgba(134, 239, 172, 0.08);
-  --glass-border-hover: rgba(134, 239, 172, 0.15);
-  --glass-shadow: rgba(0, 0, 0, 0.5) 0px 8px 32px 0px;
-  
-  /* Fonts */
-  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-heading: 'Outfit', system-ui, -apple-system, sans-serif;
+[data-theme='dark'] body {
+  background-image: linear-gradient(rgba(56, 189, 248, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.02) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
 * {
@@ -41,11 +219,11 @@
 body {
   font-family: var(--font-sans);
   background-color: var(--bg-base);
-  background-image: radial-gradient(circle at 10% 20%, rgba(20, 40, 30, 0.25) 0%, transparent 45%),
-                    radial-gradient(circle at 90% 80%, rgba(13, 25, 20, 0.3) 0%, transparent 50%),
-                    linear-gradient(to bottom right, var(--bg-gradient-start), var(--bg-gradient-end));
+  background-image: linear-gradient(rgba(37, 99, 235, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(37, 99, 235, 0.03) 1px, transparent 1px);
+  background-size: 24px 24px;
   background-attachment: fixed;
-  color: var(--color-slate-300);
+  color: var(--text-body);
   min-height: 100vh;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
@@ -58,15 +236,18 @@ body {
   width: 8px;
   height: 8px;
 }
+
 ::-webkit-scrollbar-track {
   background: rgba(0, 0, 0, 0.3);
 }
+
 ::-webkit-scrollbar-thumb {
-  background: rgba(134, 239, 172, 0.2);
+  background: rgba(56, 189, 248, 0.15);
   border-radius: 4px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(134, 239, 172, 0.4);
+  background: rgba(56, 189, 248, 0.35);
 }
 
 /* Glassmorphic Utilities */
@@ -143,7 +324,7 @@ body {
   background: linear-gradient(135deg, rgba(34, 197, 94, 0.7) 0%, rgba(13, 148, 136, 0.6) 100%);
   border: 1px solid rgba(134, 239, 172, 0.3);
   color: #fff;
-  text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
 }
 
 .glass-button-primary:hover {
@@ -190,14 +371,29 @@ body {
 
 /* Animations */
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes pulseBorder {
-  0% { border-color: rgba(134, 239, 172, 0.08); }
-  50% { border-color: rgba(134, 239, 172, 0.22); }
-  100% { border-color: rgba(134, 239, 172, 0.08); }
+  0% {
+    border-color: rgba(134, 239, 172, 0.08);
+  }
+
+  50% {
+    border-color: rgba(134, 239, 172, 0.22);
+  }
+
+  100% {
+    border-color: rgba(134, 239, 172, 0.08);
+  }
 }
 
 .animate-fade-in {
@@ -209,10 +405,141 @@ body {
 }
 
 /* Typography styles */
-h1, h2, h3, h4 {
-  font-family: var(--font-heading);
-  color: #fff;
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading) !important;
+  color: var(--text-heading) !important;
   font-weight: 600;
+}
+
+/* Universal Typography Enforcements for Light-Mode Design System */
+p,
+label,
+th,
+td,
+option,
+li {
+  color: var(--text-body) !important;
+}
+
+span:not([class*="badge"]):not([class*="button"]):not([class*="icon"]):not(.active):not(.logo *):not(button *) {
+  color: var(--text-body) !important;
+}
+
+.glass-badge-prohibited {
+  background: rgba(244, 63, 94, 0.08) !important;
+  border: 1px solid rgba(244, 63, 94, 0.3) !important;
+  color: var(--color-rose) !important;
+}
+
+.glass-badge-prohibited * {
+  color: var(--color-rose) !important;
+}
+
+.glass-badge-permitted {
+  background: rgba(16, 185, 129, 0.08) !important;
+  border: 1px solid rgba(16, 185, 129, 0.3) !important;
+  color: var(--color-success) !important;
+}
+
+.glass-badge-permitted * {
+  color: var(--color-success) !important;
+}
+
+.glass-badge-conditional {
+  background: rgba(245, 158, 11, 0.08) !important;
+  border: 1px solid rgba(245, 158, 11, 0.3) !important;
+  color: var(--color-warning) !important;
+}
+
+.glass-badge-conditional * {
+  color: var(--color-warning) !important;
+}
+
+.glass-badge-info {
+  background: rgba(37, 99, 235, 0.08) !important;
+  border: 1px solid rgba(37, 99, 235, 0.3) !important;
+  color: var(--color-primary) !important;
+}
+
+.glass-badge-info * {
+  color: var(--color-primary) !important;
+}
+
+/* Force light mode inputs */
+.glass-input {
+  background: var(--input-bg) !important;
+  border: 1px solid var(--input-border) !important;
+  color: var(--text-heading) !important;
+}
+
+.glass-input::placeholder {
+  color: var(--primitive-neutral-400) !important;
+}
+
+.glass-input:focus {
+  border-color: var(--input-border-focus) !important;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15) !important;
+}
+
+.glass-button-primary,
+.glass-button-primary span,
+.glass-button-primary h1,
+.glass-button-primary h2,
+.glass-button-primary h3,
+.glass-button-primary h4,
+.glass-button-primary svg {
+  color: #ffffff !important;
+}
+
+.glass-button-primary {
+  background: linear-gradient(135deg, var(--primitive-color-blue-600) 0%, var(--primitive-color-blue-700) 100%) !important;
+  border: 1px solid rgba(37, 99, 235, 0.2) !important;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15) !important;
+  border-radius: var(--primitive-radius-md) !important;
+}
+
+.glass-button-primary:hover {
+  background: linear-gradient(135deg, var(--primitive-color-blue-700) 0%, var(--primitive-color-blue-800) 100%) !important;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25) !important;
+  border-color: rgba(37, 99, 235, 0.3) !important;
+}
+
+.glass-button {
+  background: var(--primitive-neutral-50) !important;
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+  color: var(--primitive-neutral-800) !important;
+  font-weight: 500 !important;
+  box-shadow: 0 2px 4px rgba(148, 163, 184, 0.05) !important;
+}
+
+.glass-button:hover {
+  background: var(--primitive-neutral-100) !important;
+  border-color: rgba(37, 99, 235, 0.2) !important;
+  color: var(--primitive-color-blue-600) !important;
+}
+
+.glass-button.active {
+  background: var(--primitive-color-blue-50) !important;
+  border-color: var(--primitive-color-blue-600) !important;
+  color: var(--primitive-color-blue-600) !important;
+}
+
+/* Custom Scrollbar overrides */
+::-webkit-scrollbar-track {
+  background: var(--primitive-neutral-100) !important;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(37, 99, 235, 0.15) !important;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(37, 99, 235, 0.35) !important;
 }
 
 /* Grid Layout structure */
@@ -220,4 +547,44 @@ h1, h2, h3, h4 {
   max-width: 1280px;
   margin: 0 auto;
   padding: 0 24px;
+}
+
+/* System Lists and Layout Elements compatible with the Design System */
+.system-list {
+  list-style: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  padding-left: 4px !important;
+  margin: 16px 0 !important;
+}
+
+.system-list li {
+  position: relative !important;
+  padding-left: 24px !important;
+  color: var(--color-slate-300) !important;
+  font-size: 14.5px !important;
+  line-height: 1.6 !important;
+}
+
+.system-list li::before {
+  content: "•" !important;
+  color: var(--color-sage) !important;
+  font-weight: bold !important;
+  font-size: 20px !important;
+  position: absolute !important;
+  left: 4px !important;
+  top: -2px !important;
+}
+
+.system-list li strong {
+  color: #fff !important;
+  font-weight: 600 !important;
+}
+
+.divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.06);
+  margin: 18px 0;
+  width: 100%;
 }

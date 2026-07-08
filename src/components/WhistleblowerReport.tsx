@@ -121,7 +121,7 @@ export default function WhistleblowerReport() {
                 {/* STEP 1: CLASSIFICATION */}
                 {step === 1 && (
                     <div className="animate-fade-in" style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-                        <h3 style={{ fontSize: '18px', color: '#fff' }}>Describe Doping Incident Classification</h3>
+                        <h3 style={{ fontSize: '18px', color: 'var(--text-heading)' }}>Describe Doping Incident Classification</h3>
 
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
                             <label style={{ fontSize: '13px', color: 'var(--color-slate-100)', fontWeight: 500 }}>Incriminated Sport *</label>
@@ -168,7 +168,7 @@ export default function WhistleblowerReport() {
                 {/* STEP 2: INCIDENT DETAILS */}
                 {step === 2 && (
                     <div className="animate-fade-in" style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-                        <h3 style={{ fontSize: '18px', color: '#fff' }}>Fact and Occurrence Description</h3>
+                        <h3 style={{ fontSize: '18px', color: 'var(--text-heading)' }}>Fact and Occurrence Description</h3>
                         <p style={{ fontSize: '13px', color: 'var(--color-slate-400)' }}>
                             Give a detailed narrative of the suspected violation. Avoid names or identifiers if you wish to remain completely anonymous, or include them if necessary to investigate. Describe events, times, dates, and locations.
                         </p>
@@ -202,7 +202,7 @@ export default function WhistleblowerReport() {
                 {/* STEP 3: EVIDENCE ATTACHMENT */}
                 {step === 3 && (
                     <div className="animate-fade-in" style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-                        <h3 style={{ fontSize: '18px', color: '#fff' }}>Attach Evidentiary Materials (Optional)</h3>
+                        <h3 style={{ fontSize: '18px', color: 'var(--text-heading)' }}>Attach Evidentiary Materials (Optional)</h3>
                         <p style={{ fontSize: '13px', color: 'var(--color-slate-400)' }}>
                             Supporting documentation such as prescriptions, label photographs, messaging logs, or schedules markedly speeds up intelligence verification. Files are encrypted on-client.
                         </p>
@@ -233,7 +233,7 @@ export default function WhistleblowerReport() {
                             <FileUp style={{ width: '40px', height: '40px', color: 'var(--color-sage)', margin: '0 auto 12px', opacity: 0.8 }} />
                             {fileName ? (
                                 <div>
-                                    <p style={{ fontSize: '14px', color: '#fff', fontWeight: 600 }}>{fileName}</p>
+                                    <p style={{ fontSize: '14px', color: 'var(--text-heading)', fontWeight: 600 }}>{fileName}</p>
                                     <button onClick={(e) => { e.preventDefault(); setFileName(''); }} style={{
                                         background: 'none',
                                         border: 'none',
@@ -301,7 +301,7 @@ export default function WhistleblowerReport() {
                         </div>
 
                         <div>
-                            <h3 style={{ fontSize: '22px', fontWeight: 700, color: '#fff' }}>Disclosure Dispatched Cryptographically</h3>
+                            <h3 style={{ fontSize: '22px', fontWeight: 700, color: 'var(--text-heading)' }}>Disclosure Dispatched Cryptographically</h3>
                             <p style={{ fontSize: '14px', color: 'var(--color-slate-400)', marginTop: '8px', maxWidth: '500px' }}>
                                 Your report has been successfully digested. A zero-knowledge cryptographic key has been generated. Save this token; it acts as your sole verification credential to check resolution tracking.
                             </p>

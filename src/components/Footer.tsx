@@ -30,7 +30,7 @@ export default function Footer() {
                     textAlign: 'left',
                     lineHeight: '1.5',
                 }}>
-                    <strong style={{ color: '#fff' }}>Privacy Notice:</strong> All communications via the Secure Whistleblower Intake port are routed through military-grade hashing tunnels. Your IP address is never stored on disk. This system operates in full compliance with the WADA International Standard for Intelligence and Investigations (ISII).
+                    <strong style={{ color: 'var(--text-heading)' }}>Privacy Notice:</strong> All communications via the Secure Whistleblower Intake port are routed through military-grade hashing tunnels. Your IP address is never stored on disk. This system operates in full compliance with the WADA International Standard for Intelligence and Investigations (ISII).
                 </p>
             </div>
 
@@ -41,7 +41,7 @@ export default function Footer() {
                 alignItems: 'center',
                 flexWrap: 'wrap',
                 gap: '20px',
-                borderTop: '1px solid rgba(134, 239, 172, 0.05)',
+                borderTop: '1px solid rgba(56, 189, 248, 0.05)',
                 paddingTop: '24px',
                 maxWidth: '1200px',
                 margin: '0 auto',

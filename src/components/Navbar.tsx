@@ -1,4 +1,4 @@
-import { ShieldCheck, Search, ShieldAlert, BarChart3, Globe, Lock, MessageSquare, ClipboardList } from 'lucide-react';
+import { ShieldCheck, Search, ShieldAlert, BarChart3, Globe, Lock, MessageSquare, ClipboardList, Sun, Moon, Folder } from 'lucide-react';
 import { translations } from '../data/translations';
 import type { Locale } from '../data/translations';
 
@@ -7,9 +7,11 @@ interface NavbarProps {
     setActiveTab: (tab: string) => void;
     language: Locale;
     setLanguage: (lang: Locale) => void;
+    theme: 'light' | 'dark';
+    setTheme: (theme: 'light' | 'dark') => void;
 }
 
-export default function Navbar({ activeTab, setActiveTab, language, setLanguage }: NavbarProps) {
+export default function Navbar({ activeTab, setActiveTab, language, setLanguage, theme, setTheme }: NavbarProps) {
     const t = translations[language];
 
     const navItems = [
@@ -20,6 +22,7 @@ export default function Navbar({ activeTab, setActiveTab, language, setLanguage 
         { id: 'consult', label: t.navConsult, icon: MessageSquare },
         { id: 'quiz', label: t.navQuiz, icon: ClipboardList },
         { id: 'analytics', label: t.navAnalytics, icon: BarChart3 },
+        { id: 'portfolio', label: 'Projects', icon: Folder },
     ];
 
     return (
@@ -39,15 +42,15 @@ export default function Navbar({ activeTab, setActiveTab, language, setLanguage 
             {/* Brand Logo */}
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                 <div style={{
-                    background: 'linear-gradient(135deg, rgba(34, 197, 94, 0.2) 0%, rgba(13, 148, 136, 0.2) 100%)',
-                    border: '1px solid rgba(134, 239, 172, 0.3)',
+                    background: 'linear-gradient(135deg, rgba(56, 189, 248, 0.15) 0%, rgba(6, 182, 212, 0.1) 100%)',
+                    border: '1px solid rgba(56, 189, 248, 0.25)',
                     borderRadius: '10px',
                     width: '40px',
                     height: '40px',
                     display: 'flex',
                     justifyContent: 'center',
                     alignItems: 'center',
-                    boxShadow: '0 0 10px rgba(134, 239, 172, 0.1)'
+                    boxShadow: '0 0 10px rgba(56, 189, 248, 0.15)'
                 }}>
                     <ShieldCheck style={{ width: '22px', height: '22px', color: 'var(--color-sage)' }} />
                 </div>
@@ -58,13 +61,13 @@ export default function Navbar({ activeTab, setActiveTab, language, setLanguage 
                         lineHeight: 1.1,
                         letterSpacing: '0.5px',
                         fontWeight: 800,
-                        background: 'linear-gradient(to right, #ffffff, var(--color-sage))',
+                        background: 'linear-gradient(to right, var(--text-heading), var(--color-primary))',
                         WebkitBackgroundClip: 'text',
                         WebkitTextFillColor: 'transparent',
                     }}>
                         {t.logo}
                     </h1>
-                    <span style={{ fontSize: '11px', color: 'var(--color-slate-400)', textTransform: 'uppercase', letterSpacing: '1px' }}>
+                    <span style={{ fontSize: '11px', color: 'var(--color-slate-600)', textTransform: 'uppercase', letterSpacing: '1px' }}>
                         {t.subtitle}
                     </span>
                 </div>
@@ -98,14 +101,39 @@ export default function Navbar({ activeTab, setActiveTab, language, setLanguage 
 
             {/* Language Picker & System Status */}
             <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+                {/* Theme Toggle Button */}
+                <button
+                    onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
+                    className="glass-button"
+                    style={{
+                        padding: '6px',
+                        borderRadius: '8px',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        cursor: 'pointer',
+                        width: '32px',
+                        height: '32px',
+                        border: '1px solid var(--glass-border)',
+                        background: 'var(--primitive-neutral-50)',
+                    }}
+                    title={theme === 'light' ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
+                >
+                    {theme === 'light' ? (
+                        <Moon style={{ width: '16px', height: '16px', color: 'var(--text-heading)' }} />
+                    ) : (
+                        <Sun style={{ width: '16px', height: '16px', color: '#eab308' }} />
+                    )}
+                </button>
+
                 {/* Language Picker Pillbox */}
                 <div style={{
                     display: 'flex',
                     gap: '2px',
-                    background: 'rgba(0, 0, 0, 0.15)',
+                    background: 'var(--primitive-neutral-200)',
                     padding: '3px',
                     borderRadius: '8px',
-                    border: '1px solid rgba(255, 255, 255, 0.05)',
+                    border: '1px solid rgba(0, 0, 0, 0.05)',
                 }}>
                     {(['en', 'hi', 'ta'] as Locale[]).map((lang) => (
                         <button

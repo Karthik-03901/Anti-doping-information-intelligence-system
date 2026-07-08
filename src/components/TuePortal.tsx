@@ -233,7 +233,7 @@ export default function TuePortal({ language }: TuePortalProps) {
                 /* TUE Wizard Panel */
                 <div className="glass-panel" style={{ padding: '32px' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px', borderBottom: '1px solid rgba(255,255,255,0.06)', paddingBottom: '12px' }}>
-                        <h3 style={{ fontSize: '18px', color: '#fff' }}>Submit New TUE Request (Step {currentStep} of 4)</h3>
+                        <h3 style={{ fontSize: '18px', color: 'var(--text-heading)' }}>Submit New TUE Request (Step {currentStep} of 4)</h3>
                         <button
                             onClick={() => { setShowWizard(false); setCurrentStep(1); }}
                             className="glass-button"
@@ -354,7 +354,7 @@ export default function TuePortal({ language }: TuePortalProps) {
                                 }}>
                                     <UploadCloud style={{ width: '40px', height: '40px', color: 'var(--color-slate-400)' }} />
                                     <div>
-                                        <span style={{ fontSize: '14px', color: '#fff', fontWeight: 600 }}>Click to upload file attachment</span>
+                                        <span style={{ fontSize: '14px', color: 'var(--text-heading)', fontWeight: 600 }}>Click to upload file attachment</span>
                                         <p style={{ fontSize: '11.5px', color: 'var(--color-slate-450)', marginTop: '4px' }}>Upload clinical labs, diagnostic assessments, or doctor prescriptions (PDF under 10MB)</p>
                                     </div>
                                     <input
@@ -380,7 +380,7 @@ export default function TuePortal({ language }: TuePortalProps) {
                                             textAlign: 'left'
                                         }}>
                                             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                                                <span style={{ fontSize: '13px', fontWeight: 600, color: '#fff', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                                                <span style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-heading)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                                                     📄 {uploadedFile.name}
                                                 </span>
                                                 <span style={{ fontSize: '11px', color: 'var(--color-slate-400)' }}>
@@ -406,13 +406,13 @@ export default function TuePortal({ language }: TuePortalProps) {
                                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', fontSize: '13.5px' }}>
                                     <div className="glass-panel" style={{ padding: '12px 16px', background: 'rgba(0,0,0,0.15)' }}>
                                         <span style={{ fontSize: '11px', color: 'var(--color-slate-400)', textTransform: 'uppercase' }}>Clinical Details</span>
-                                        <p style={{ margin: '4px 0 0 0', fontWeight: 600, color: '#fff' }}>Agent: {substance}</p>
+                                        <p style={{ margin: '4px 0 0 0', fontWeight: 600, color: 'var(--text-heading)' }}>Agent: {substance}</p>
                                         <p style={{ margin: '2px 0 0 0', color: 'var(--color-slate-350)' }}>Diagnosis: {diagnosis}</p>
                                         <p style={{ margin: '2px 0 0 0', color: 'var(--color-slate-350)' }}>Discipline: {sport}</p>
                                     </div>
                                     <div className="glass-panel" style={{ padding: '12px 16px', background: 'rgba(0,0,0,0.15)' }}>
                                         <span style={{ fontSize: '11px', color: 'var(--color-slate-400)', textTransform: 'uppercase' }}>Treating Clinician</span>
-                                        <p style={{ margin: '4px 0 0 0', fontWeight: 600, color: '#fff' }}>Dr. {physician}</p>
+                                        <p style={{ margin: '4px 0 0 0', fontWeight: 600, color: 'var(--text-heading)' }}>Dr. {physician}</p>
                                         <p style={{ margin: '2px 0 0 0', color: 'var(--color-slate-350)' }}>Registration: #{physicianReg}</p>
                                         <p style={{ margin: '2px 0 0 0', color: 'var(--color-slate-300)', fontSize: '11px', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                                             File: {uploadedFile ? uploadedFile.name : 'None attached'}
@@ -458,7 +458,7 @@ export default function TuePortal({ language }: TuePortalProps) {
                     {/* List of TUE applications */}
                     <div className="glass-panel" style={{ flex: '2 1 480px', padding: '20px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid rgba(255,255,255,0.05)', paddingBottom: '12px' }}>
-                            <h3 style={{ fontSize: '16px', color: '#fff' }}>Exemption Filing Queue</h3>
+                            <h3 style={{ fontSize: '16px', color: 'var(--text-heading)' }}>Exemption Filing Queue</h3>
                             <button
                                 onClick={() => setShowWizard(true)}
                                 className="glass-button active"
@@ -492,7 +492,7 @@ export default function TuePortal({ language }: TuePortalProps) {
                                             }}
                                         >
                                             <td style={{ padding: '12px 4px', fontWeight: 700, color: 'var(--color-teal)' }}>{app.id}</td>
-                                            <td style={{ padding: '12px 4px', color: '#fff', fontWeight: 500 }}>{app.substance}</td>
+                                            <td style={{ padding: '12px 4px', color: 'var(--text-heading)', fontWeight: 500 }}>{app.substance}</td>
                                             <td style={{ padding: '12px 4px', color: 'var(--color-slate-350)' }}>{app.sport}</td>
                                             <td style={{ padding: '12px 4px', color: 'var(--color-slate-400)', maxWidth: '140px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                                                 {app.diagnosis}
@@ -532,7 +532,7 @@ export default function TuePortal({ language }: TuePortalProps) {
                     {/* Action Board (Simulating Medical Officer review) */}
                     <div className="glass-panel" style={{ flex: '1 1 320px', padding: '24px', display: 'flex', flexDirection: 'column', gap: '18px' }}>
                         <div style={{ borderBottom: '1px solid rgba(255,255,255,0.05)', paddingBottom: '12px' }}>
-                            <h3 style={{ fontSize: '15px', color: '#fff', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                            <h3 style={{ fontSize: '15px', color: 'var(--text-heading)', display: 'flex', alignItems: 'center', gap: '6px' }}>
                                 🛡️ Medical Board Exemption Review
                             </h3>
                             <span style={{ fontSize: '11px', color: 'var(--color-slate-400)' }}>Simulated Admin Workflow Console</span>
@@ -542,7 +542,7 @@ export default function TuePortal({ language }: TuePortalProps) {
                             <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }} className="animate-fade-in">
                                 <div>
                                     <span style={{ fontSize: '11px', color: 'var(--color-teal)' }}>ID: {activeApp.id} / Filed On: {activeApp.date}</span>
-                                    <h4 style={{ fontSize: '17px', color: '#fff', margin: '4px 0 0 0' }}>{activeApp.substance}</h4>
+                                    <h4 style={{ fontSize: '17px', color: 'var(--text-heading)', margin: '4px 0 0 0' }}>{activeApp.substance}</h4>
                                     <p style={{ fontSize: '12.5px', color: 'var(--color-slate-350)', margin: '4.5px 0' }}>
                                         <strong>Diagnosis:</strong> {activeApp.diagnosis}
                                     </p>

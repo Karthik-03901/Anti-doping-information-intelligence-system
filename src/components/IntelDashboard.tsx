@@ -125,7 +125,7 @@ export default function IntelDashboard() {
             }}>
                 {/* SVG Chart Panel */}
                 <div className="glass-panel" style={{ padding: '24px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
-                    <h3 style={{ fontSize: '16px', display: 'flex', alignItems: 'center', gap: '8px', color: '#fff' }}>
+                    <h3 style={{ fontSize: '16px', display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--text-heading)' }}>
                         <Sparkles style={{ width: '16px', height: '16px', color: 'var(--color-sage)' }} />
                         Violations By Drug Category (YTD)
                     </h3>
@@ -149,22 +149,22 @@ export default function IntelDashboard() {
                                 {/* Bars */}
                                 {/* S1. Anabolic */}
                                 <rect x="80" y="45" width="28" height="135" rx="3" fill="url(#chart-grad-sage)" style={{ transition: 'all 0.5s' }} />
-                                <text x="94" y="200" textAnchor="middle" fill="#fff" fontWeight="600">S1 Anabolics</text>
+                                <text x="94" y="200" textAnchor="middle" fill="var(--text-body)" fontWeight="600">S1 Anabolics</text>
                                 <text x="94" y="38" textAnchor="middle" fill="var(--color-sage)" fontWeight="bold">72</text>
 
                                 {/* S2. Peptides */}
                                 <rect x="160" y="90" width="28" height="90" rx="3" fill="url(#chart-grad-teal)" />
-                                <text x="174" y="200" textAnchor="middle" fill="#fff" fontWeight="600">S2 Peptides</text>
+                                <text x="174" y="200" textAnchor="middle" fill="var(--text-body)" fontWeight="600">S2 Peptides</text>
                                 <text x="174" y="83" textAnchor="middle" fill="var(--color-teal)" fontWeight="bold">48</text>
 
                                 {/* S6. Stimulants */}
                                 <rect x="240" y="70" width="28" height="110" rx="3" fill="url(#chart-grad-sage)" />
-                                <text x="254" y="200" textAnchor="middle" fill="#fff" fontWeight="600">S6 Stimulants</text>
+                                <text x="254" y="200" textAnchor="middle" fill="var(--text-body)" fontWeight="600">S6 Stimulants</text>
                                 <text x="254" y="63" textAnchor="middle" fill="var(--color-sage)" fontWeight="bold">59</text>
 
                                 {/* Others */}
                                 <rect x="320" y="137" width="28" height="43" rx="3" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.2)" />
-                                <text x="334" y="200" textAnchor="middle" fill="#fff" fontWeight="600">S9 Glucocort</text>
+                                <text x="334" y="200" textAnchor="middle" fill="var(--text-body)" fontWeight="600">S9 Glucocort</text>
                                 <text x="334" y="130" textAnchor="middle" fill="var(--color-slate-300)" fontWeight="bold">18</text>
                             </g>
 
@@ -185,7 +185,7 @@ export default function IntelDashboard() {
 
                 {/* Hotspot Map Card */}
                 <div className="glass-panel" style={{ padding: '24px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
-                    <h3 style={{ fontSize: '16px', display: 'flex', alignItems: 'center', gap: '8px', color: '#fff' }}>
+                    <h3 style={{ fontSize: '16px', display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--text-heading)' }}>
                         <Map style={{ width: '16px', height: '16px', color: 'var(--color-teal)' }} />
                         Geographical Intelligence Hotspots
                     </h3>
@@ -227,19 +227,19 @@ export default function IntelDashboard() {
                         {/* Europe */}
                         <div style={{ position: 'absolute', top: '35%', left: '42%' }}>
                             <div style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: 'var(--color-rose)', boxShadow: '0 0 10px var(--color-rose)' }} className="pulse-ping" />
-                            <span style={{ fontSize: '9px', color: '#fff', position: 'absolute', top: '-14px', left: '-15px', whiteSpace: 'nowrap', fontWeight: 600 }}>EU Region (4)</span>
+                            <span style={{ fontSize: '9px', color: 'var(--text-body)', position: 'absolute', top: '-14px', left: '-15px', whiteSpace: 'nowrap', fontWeight: 600 }}>EU Region (4)</span>
                         </div>
 
                         {/* North America */}
                         <div style={{ position: 'absolute', top: '30%', left: '18%' }}>
                             <div style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: 'var(--color-amber)', boxShadow: '0 0 10px var(--color-amber)' }} />
-                            <span style={{ fontSize: '9px', color: '#fff', position: 'absolute', top: '-14px', left: '-15px', whiteSpace: 'nowrap', fontWeight: 600 }}>NA Region (2)</span>
+                            <span style={{ fontSize: '9px', color: 'var(--text-body)', position: 'absolute', top: '-14px', left: '-15px', whiteSpace: 'nowrap', fontWeight: 600 }}>NA Region (2)</span>
                         </div>
 
                         {/* East Asia */}
                         <div style={{ position: 'absolute', top: '48%', left: '72%' }}>
                             <div style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: 'var(--color-rose)', boxShadow: '0 0 10px var(--color-rose)' }} />
-                            <span style={{ fontSize: '9px', color: '#fff', position: 'absolute', top: '-14px', left: '-15px', whiteSpace: 'nowrap', fontWeight: 600 }}>AS Region (5)</span>
+                            <span style={{ fontSize: '9px', color: 'var(--text-body)', position: 'absolute', top: '-14px', left: '-15px', whiteSpace: 'nowrap', fontWeight: 600 }}>AS Region (5)</span>
                         </div>
 
                         <span style={{ fontSize: '11px', color: 'var(--color-slate-400)', zIndex: 10, position: 'absolute', bottom: '10px', display: 'flex', alignItems: 'center', gap: '6px' }}>
@@ -254,7 +254,7 @@ export default function IntelDashboard() {
                 {/* Left column: List of filings */}
                 <div className="glass-panel" style={{ flex: '2 1 480px', padding: '20px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid rgba(255,255,255,0.05)', paddingBottom: '12px' }}>
-                        <h3 style={{ fontSize: '16px', color: '#fff' }}>Incoming Intelligence Logs</h3>
+                        <h3 style={{ fontSize: '16px', color: 'var(--text-heading)' }}>Incoming Intelligence Logs</h3>
                         <div style={{ display: 'flex', gap: '8px' }}>
                             {['All', 'Pending', 'Under Investigation', 'Closed - Confirmed', 'Dismissed'].map((filter) => (
                                 <button
@@ -293,7 +293,7 @@ export default function IntelDashboard() {
                                         }}
                                     >
                                         <td style={{ padding: '12px 4px', fontWeight: 700, color: 'var(--color-teal)' }}>{report.id}</td>
-                                        <td style={{ padding: '12px 4px', color: '#fff', fontWeight: 500 }}>{report.sport}</td>
+                                        <td style={{ padding: '12px 4px', color: 'var(--text-heading)', fontWeight: 500 }}>{report.sport}</td>
                                         <td style={{ padding: '12px 4px' }}>
                                             <span style={{ color: getUrgencyColor(report.urgency), fontWeight: 600 }}>{report.urgency}</span>
                                         </td>
@@ -315,7 +315,7 @@ export default function IntelDashboard() {
 
                 {/* Right column: Action Board */}
                 <div className="glass-panel" style={{ flex: '1 1 320px', padding: '24px', display: 'flex', flexDirection: 'column', gap: '20px' }}>
-                    <h3 style={{ fontSize: '16px', borderBottom: '1px solid rgba(255,255,255,0.05)', paddingBottom: '12px', color: '#fff' }}>
+                    <h3 style={{ fontSize: '16px', borderBottom: '1px solid var(--glass-border)', paddingBottom: '12px', color: 'var(--text-heading)' }}>
                         Investigation Action Board
                     </h3>
 
@@ -325,7 +325,7 @@ export default function IntelDashboard() {
                                 <span style={{ fontSize: '11px', color: 'var(--color-slate-400)', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
                                     CASE ID: {activeReport.id} | Logged: {activeReport.date}
                                 </span>
-                                <h4 style={{ fontSize: '18px', color: '#fff', margin: '4px 0' }}>
+                                <h4 style={{ fontSize: '18px', color: 'var(--text-heading)', margin: '4px 0' }}>
                                     {activeReport.sport} Investigation
                                 </h4>
                                 <p style={{ fontSize: '13px', color: 'var(--color-slate-400)', fontStyle: 'italic' }}>

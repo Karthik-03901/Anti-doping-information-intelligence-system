@@ -199,7 +199,7 @@ export default function AskExpert({ language }: AskExpertProps) {
 
                 {/* Left side: Inquiry Form */}
                 <div className="glass-panel" style={{ flex: '1 1 360px', padding: '24px', display: 'flex', flexDirection: 'column', gap: '20px' }}>
-                    <h3 style={{ fontSize: '16px', color: '#fff', borderBottom: '1px solid rgba(255,255,255,0.06)', paddingBottom: '12px' }}>
+                    <h3 style={{ fontSize: '16px', color: 'var(--text-heading)', borderBottom: '1px solid rgba(255,255,255,0.06)', paddingBottom: '12px' }}>
                         Submit Consultation Ticket
                     </h3>
 
@@ -239,7 +239,7 @@ export default function AskExpert({ language }: AskExpertProps) {
 
                 {/* Middle side: Active Tickets lists */}
                 <div className="glass-panel" style={{ flex: '1 1 300px', padding: '20px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
-                    <h3 style={{ fontSize: '16px', color: '#fff', borderBottom: '1px solid rgba(255,255,255,0.06)', paddingBottom: '12px' }}>
+                    <h3 style={{ fontSize: '16px', color: 'var(--text-heading)', borderBottom: '1px solid rgba(255,255,255,0.06)', paddingBottom: '12px' }}>
                         Your Open Consultations
                     </h3>
 
@@ -270,7 +270,7 @@ export default function AskExpert({ language }: AskExpertProps) {
                                         {t.status}
                                     </span>
                                 </div>
-                                <h4 style={{ fontSize: '13.5px', color: '#fff', margin: 0 }}>{t.category}</h4>
+                                <h4 style={{ fontSize: '13.5px', color: 'var(--text-heading)', margin: 0 }}>{t.category}</h4>
                                 <p style={{ fontSize: '11px', color: 'var(--color-slate-400)', margin: '4px 0 0 0', textOverflow: 'ellipsis', overflow: 'hidden', whiteSpace: 'nowrap' }}>
                                     {t.message}
                                 </p>
@@ -281,7 +281,7 @@ export default function AskExpert({ language }: AskExpertProps) {
 
                 {/* Right side: Chat Details Panel */}
                 <div className="glass-panel" style={{ flex: '2 1 350px', padding: '24px', display: 'flex', flexDirection: 'column', gap: '20px', minHeight: '380px' }}>
-                    <h3 style={{ fontSize: '16px', color: '#fff', borderBottom: '1px solid rgba(255,255,255,0.06)', paddingBottom: '12px' }}>
+                    <h3 style={{ fontSize: '16px', color: 'var(--text-heading)', borderBottom: '1px solid rgba(255,255,255,0.06)', paddingBottom: '12px' }}>
                         Consultation Log Details
                     </h3>
 
@@ -289,7 +289,7 @@ export default function AskExpert({ language }: AskExpertProps) {
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', flexGrow: 1 }} className="animate-fade-in">
                             <div style={{ borderBottom: '1px dashed rgba(255,255,255,0.06)', paddingBottom: '10px' }}>
                                 <span style={{ fontSize: '11px', color: 'var(--color-slate-400)' }}>LOG ID: {activeTicket.id} | Date: {activeTicket.date}</span>
-                                <h4 style={{ fontSize: '16px', color: '#fff', margin: '4px 0 0 0' }}>{activeTicket.category}</h4>
+                                <h4 style={{ fontSize: '16px', color: 'var(--text-heading)', margin: '4px 0 0 0' }}>{activeTicket.category}</h4>
                             </div>
 
                             {/* Athlete Question Box */}
@@ -316,7 +316,7 @@ export default function AskExpert({ language }: AskExpertProps) {
                                 }}>
                                     <Clock style={{ width: '16px', height: '16px', color: 'var(--color-amber)', flexShrink: 0, marginTop: '2px' }} />
                                     <div>
-                                        <span style={{ fontSize: '12px', fontWeight: 700, color: '#fff', display: 'block' }}>Response SLA Underway</span>
+                                        <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--text-heading)', display: 'block' }}>Response SLA Underway</span>
                                         <p style={{ fontSize: '11.5px', color: 'var(--color-slate-400)', margin: '2px 0 0 0' }}>Education physician has been paged. Guaranteed response within {activeTicket.slaHours} hours.</p>
                                     </div>
                                 </div>

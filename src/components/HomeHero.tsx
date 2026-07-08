@@ -34,7 +34,7 @@ export default function HomeHero({ setActiveTab, language }: HomeHeroProps) {
                     width: '250px',
                     height: '250px',
                     borderRadius: '50%',
-                    background: 'radial-gradient(circle, rgba(134, 239, 172, 0.08) 0%, transparent 70%)',
+                    background: 'radial-gradient(circle, rgba(56, 189, 248, 0.08) 0%, transparent 70%)',
                     pointerEvents: 'none'
                 }} />
 
@@ -50,7 +50,7 @@ export default function HomeHero({ setActiveTab, language }: HomeHeroProps) {
                         fontWeight: 800,
                         marginBottom: '16px',
                         letterSpacing: '-1px',
-                        background: 'linear-gradient(to right, #ffffff, var(--color-sage))',
+                        background: 'linear-gradient(to right, var(--text-heading), var(--color-sage))',
                         WebkitBackgroundClip: 'text',
                         WebkitTextFillColor: 'transparent',
                     }}>
@@ -164,7 +164,7 @@ export default function HomeHero({ setActiveTab, language }: HomeHeroProps) {
                         <div key={idx} className="glass-panel" style={{
                             padding: '16px 20px',
                             backgroundColor: 'rgba(255,255,255,0.01)',
-                            border: '1px solid rgba(134, 239, 172, 0.04)',
+                            border: '1px solid rgba(56, 189, 248, 0.04)',
                             borderRadius: '12px'
                         }}>
                             <span style={{ fontSize: '12px', color: 'var(--color-slate-400)', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
@@ -173,7 +173,7 @@ export default function HomeHero({ setActiveTab, language }: HomeHeroProps) {
                             <div style={{
                                 fontSize: '28px',
                                 fontWeight: 800,
-                                color: '#fff',
+                                color: 'var(--text-heading)',
                                 margin: '8px 0 4px',
                                 fontFamily: 'var(--font-heading)'
                             }}>

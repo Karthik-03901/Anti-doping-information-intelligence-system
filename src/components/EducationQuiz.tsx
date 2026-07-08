@@ -194,7 +194,7 @@ export default function EducationQuiz({ language }: EducationQuizProps) {
                     </div>
 
                     {/* Question Text */}
-                    <p style={{ fontSize: '17px', fontWeight: 600, color: '#fff', lineHeight: '1.45' }}>
+                    <p style={{ fontSize: '17px', fontWeight: 600, color: 'var(--text-heading)', lineHeight: '1.45' }}>
                         {activeQuestion.text}
                     </p>
 
@@ -232,7 +232,7 @@ export default function EducationQuiz({ language }: EducationQuizProps) {
                                         lineHeight: '1.4',
                                         border: borderStyle,
                                         backgroundColor: bgStyle,
-                                        color: selectedOption === idx || (isAnswered && idx === activeQuestion.correctIdx) ? '#fff' : 'var(--color-slate-350)',
+                                        color: selectedOption === idx || (isAnswered && idx === activeQuestion.correctIdx) ? 'var(--text-heading)' : 'var(--text-body)',
                                         cursor: isAnswered ? 'default' : 'pointer',
                                         transition: 'all 0.15s ease'
                                     }}
@@ -304,7 +304,7 @@ export default function EducationQuiz({ language }: EducationQuizProps) {
                         )}
 
                         <div>
-                            <h3 style={{ fontSize: '22px', color: '#fff', marginBottom: '8px' }}>
+                            <h3 style={{ fontSize: '22px', color: 'var(--text-heading)', marginBottom: '8px' }}>
                                 {hasPassed ? 'Compliance Assessment Passed!' : 'Assessment Retake Required'}
                             </h3>
                             <p style={{ fontSize: '14.5px', color: 'var(--color-slate-400)', maxWidth: '500px', margin: '0 auto' }}>
@@ -359,9 +359,9 @@ export default function EducationQuiz({ language }: EducationQuizProps) {
                     {hasPassed && certified && (
                         <div className="glass-panel animate-fade-in" style={{
                             padding: '60px 48px',
-                            background: 'radial-gradient(circle at top right, rgba(34, 197, 94, 0.05) 0%, rgba(6, 12, 9, 0.95) 75%)',
-                            border: '2px solid rgba(134, 239, 172, 0.25)',
-                            boxShadow: '0 0 40px rgba(134, 239, 172, 0.1)',
+                            background: 'radial-gradient(circle at top right, rgba(34, 197, 94, 0.05) 0%, var(--glass-bg) 75%)',
+                            border: '2px solid var(--glass-border)',
+                            boxShadow: 'var(--glass-shadow)',
                             borderRadius: '20px',
                             textAlign: 'center',
                             display: 'flex',
@@ -396,14 +396,14 @@ export default function EducationQuiz({ language }: EducationQuizProps) {
                                 <h4 style={{
                                     fontSize: '28px',
                                     fontFamily: 'var(--font-heading)',
-                                    color: '#fff',
+                                    color: 'var(--text-heading)',
                                     fontWeight: 800,
                                     margin: '8px 0',
                                     letterSpacing: '0.5px'
                                 }}>
                                     Certificate of Athletic Compliance
                                 </h4>
-                                <p style={{ fontSize: '13px', color: 'var(--color-slate-400)', fontStyle: 'italic' }}>
+                                <p style={{ fontSize: '13px', color: 'var(--text-muted)', fontStyle: 'italic' }}>
                                     This documents that the clean-sport assessment has been successfully passed by
                                 </p>
                                 <div style={{
@@ -412,14 +412,14 @@ export default function EducationQuiz({ language }: EducationQuizProps) {
                                     color: 'var(--color-sage)',
                                     margin: '20px 0',
                                     fontFamily: 'var(--font-sans)',
-                                    borderBottom: '1.5px dashed rgba(255, 255, 255, 0.08)',
+                                    borderBottom: '1.5px dashed var(--glass-border)',
                                     paddingBottom: '16px',
                                     minWidth: '280px',
                                     display: 'inline-block'
                                 }}>
                                     {athleteName}
                                 </div>
-                                <p style={{ fontSize: '13.5px', color: 'var(--color-slate-300)', maxWidth: '600px', margin: '0 auto', lineHeight: '1.5' }}>
+                                <p style={{ fontSize: '13.5px', color: 'var(--text-body)', maxWidth: '600px', margin: '0 auto', lineHeight: '1.5' }}>
                                     Having completed WADA's anti-doping curriculum guidelines including strict liability code principles, therapeutic exemption processes, and supplement contamination risks.
                                 </p>
                             </div>
@@ -431,21 +431,21 @@ export default function EducationQuiz({ language }: EducationQuizProps) {
                                 width: '100%',
                                 maxWidth: '650px',
                                 marginTop: '32px',
-                                borderTop: '1px solid rgba(255, 255, 255, 0.05)',
+                                borderTop: '1px solid var(--glass-border)',
                                 paddingTop: '24px',
                                 fontSize: '12px',
                                 zIndex: 1
                             }}>
                                 <div style={{ textAlign: 'left' }}>
-                                    <span style={{ color: 'var(--color-slate-400)' }}>Issued On:</span>
-                                    <p style={{ fontSize: '13px', color: '#fff', fontWeight: 600, margin: '2px 0 0 0' }}>{new Date().toISOString().substring(0, 10)}</p>
+                                    <span style={{ color: 'var(--text-muted)' }}>Issued On:</span>
+                                    <p style={{ fontSize: '13px', color: 'var(--text-heading)', fontWeight: 600, margin: '2px 0 0 0' }}>{new Date().toISOString().substring(0, 10)}</p>
                                 </div>
                                 <div style={{ textAlign: 'center' }}>
-                                    <span style={{ color: 'var(--color-slate-400)' }}>Validating Authority:</span>
-                                    <p style={{ fontSize: '13px', color: '#fff', fontWeight: 800, margin: '2px 0 0 0' }}>ADIIS COMPLIANCE OFFICE</p>
+                                    <span style={{ color: 'var(--text-muted)' }}>Validating Authority:</span>
+                                    <p style={{ fontSize: '13px', color: 'var(--text-heading)', fontWeight: 800, margin: '2px 0 0 0' }}>ADIIS COMPLIANCE OFFICE</p>
                                 </div>
                                 <div style={{ textAlign: 'right' }}>
-                                    <span style={{ color: 'var(--color-slate-400)' }}>Credential Verification Hash:</span>
+                                    <span style={{ color: 'var(--text-muted)' }}>Credential Verification Hash:</span>
                                     <p style={{ fontSize: '11px', color: 'var(--color-teal)', fontWeight: 600, margin: '2px 0 0 0', fontFamily: 'monospace' }}>
                                         {certificateId}
                                     </p>

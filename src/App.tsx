@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import HomeHero from './components/HomeHero';
@@ -8,12 +8,22 @@ import IntelDashboard from './components/IntelDashboard';
 import TuePortal from './components/TuePortal';
 import AskExpert from './components/AskExpert';
 import EducationQuiz from './components/EducationQuiz';
+import PortfolioManager from './components/PortfolioManager';
 import type { Locale } from './data/translations';
 import './App.css';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<string>('overview');
   const [language, setLanguage] = useState<Locale>('en');
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    const saved = localStorage.getItem('theme');
+    return (saved === 'dark' || saved === 'light') ? saved : 'light';
+  });
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('theme', theme);
+  }, [theme]);
 
   const renderContent = () => {
     switch (activeTab) {
@@ -31,6 +41,8 @@ export default function App() {
         return <EducationQuiz language={language} />;
       case 'analytics':
         return <IntelDashboard />;
+      case 'portfolio':
+        return <PortfolioManager />;
       default:
         return <HomeHero setActiveTab={setActiveTab} language={language} />;
     }
@@ -49,6 +61,8 @@ export default function App() {
         setActiveTab={setActiveTab}
         language={language}
         setLanguage={setLanguage}
+        theme={theme}
+        setTheme={setTheme}
       />
 
       {/* Primary viewport content */}

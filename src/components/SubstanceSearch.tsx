@@ -142,7 +142,7 @@ export default function SubstanceSearch() {
                                                 }
                                             }}
                                         >
-                                            <td style={{ padding: '14px 8px', fontWeight: 650, color: '#fff' }}>{sub.name}</td>
+                                            <td style={{ padding: '14px 8px', fontWeight: 650, color: 'var(--text-heading)' }}>{sub.name}</td>
                                             <td style={{ padding: '14px 8px', color: 'var(--color-slate-350)' }}>{sub.category}</td>
                                             <td style={{ padding: '14px 8px' }}>{getStatusBadge(sub.status)}</td>
                                             <td style={{ padding: '14px 8px', textAlign: 'right' }}>
@@ -158,14 +158,14 @@ export default function SubstanceSearch() {
 
                 {/* Right Side: Detailed analysis panel */}
                 <div className="glass-panel" style={{ flex: '1 1 320px', padding: '24px', display: 'flex', flexDirection: 'column', gap: '20px' }}>
-                    <h3 style={{ fontSize: '18px', borderBottom: '1px solid rgba(255,255,255,0.05)', paddingBottom: '12px', color: '#fff' }}>
+                    <h3 style={{ fontSize: '18px', borderBottom: '1px solid var(--glass-border)', paddingBottom: '12px', color: 'var(--text-heading)' }}>
                         Regulation Analysis
                     </h3>
 
                     {selectedSubstance ? (
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }} className="animate-fade-in">
                             <div>
-                                <h4 style={{ fontSize: '20px', fontWeight: 700, color: '#fff', marginBottom: '4px' }}>
+                                <h4 style={{ fontSize: '20px', fontWeight: 700, color: 'var(--text-heading)', marginBottom: '4px' }}>
                                     {selectedSubstance.name}
                                 </h4>
                                 <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginTop: '8px' }}>
@@ -184,7 +184,7 @@ export default function SubstanceSearch() {
                                 lineHeight: '1.5',
                                 ...getStatusAlertStyle(selectedSubstance.status)
                             }}>
-                                <span style={{ fontWeight: 700, display: 'block', marginBottom: '4px', textTransform: 'uppercase', fontSize: '11px', color: '#fff' }}>
+                                <span style={{ fontWeight: 700, display: 'block', marginBottom: '4px', textTransform: 'uppercase', fontSize: '11px', color: 'var(--text-heading)' }}>
                                     Regulatory Description
                                 </span>
                                 {selectedSubstance.description}
